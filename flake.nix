@@ -14,9 +14,6 @@
     plasma-manager.inputs.nixpkgs.follows = "nixpkgs";
     plasma-manager.inputs.home-manager.follows = "home-manager";
 
-    grok-bot-nix.url = "github:d-513/grok-bot-nix";
-    grok-bot-nix.inputs.nixpkgs.follows = "nixpkgs";
-
     # CachyOS-patched kernels. The "release" branch is built by upstream Hydra
     # and guaranteed present in the lantian Attic cache.
     # Do NOT override its nixpkgs input: that would cause a mismatch between the
@@ -38,7 +35,6 @@
         modules = [
           inputs.home-manager.nixosModules.home-manager
           {
-            nixpkgs.overlays = [ inputs.grok-bot-nix.overlays.default ];
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.extraSpecialArgs = {

@@ -4,6 +4,5 @@
   home.packages = with pkgs; [
     cursor-cli
     codex
-    grok-bot
   ];
 }
