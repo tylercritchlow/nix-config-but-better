@@ -1,32 +1,36 @@
-# Desktop applications, fonts, and icons.
-{ pkgs, ... }:
+# Applications, fonts, and icons shared by both hosts.
+{ lib, pkgs, ... }:
+let
+  inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
+in
 {
-  home.packages = with pkgs; [
-    # Editors / browsers
-    helix
-    vscodium
-    firefox
+  home.packages =
+    with pkgs;
+    [
+      # Editors / browsers
+      helix
+      vscodium
+      firefox
 
-    # Terminal helpers (Ghostty/tmux/zsh via programs.*)
-    curl
-    cloudflared
+      # Terminal helpers (Ghostty/tmux/zsh via programs.*)
+      curl
+      cloudflared
 
-    # Media / creative
-    vlc
-    obs-studio
-    libreoffice
-    kdePackages.kcalc
-    localsend
-    xournalpp
+      localsend
+      xournalpp
+      prismlauncher
+      (if isDarwin then vlc-bin else vlc)
+      (if isDarwin then libreoffice-bin else libreoffice)
 
-    # Gaming tools
-    prismlauncher
-    mangohud
-    lutris
-
-    # Fonts / icons
-    nerd-fonts.fira-code
-    adwaita-icon-theme
-    hicolor-icon-theme
-  ];
+      # Fonts / icons
+      nerd-fonts.fira-code
+      adwaita-icon-theme
+      hicolor-icon-theme
+    ]
+    ++ lib.optionals isLinux [
+      obs-studio
+      kdePackages.kcalc
+      mangohud
+      lutris
+    ];
 }

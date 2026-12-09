@@ -1,8 +1,11 @@
 {
-  description = "Optimized NixOS + Home Manager flake (Linux desktop)";
+  description = "NixOS and macOS configurations with Home Manager";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+    nix-darwin.url = "github:LnL7/nix-darwin";
+    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
 
     disko.url = "github:nix-community/disko/latest";
     disko.inputs.nixpkgs.follows = "nixpkgs";
@@ -43,6 +46,22 @@
             home-manager.users.${username} = import ./home/desktop.nix;
           }
           ./configurations/nixos/desktop.nix
+        ];
+      };
+
+      darwinConfigurations.darwin = inputs.nix-darwin.lib.darwinSystem {
+        specialArgs = {
+          inherit username;
+        };
+        modules = [
+          inputs.home-manager.darwinModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.extraSpecialArgs = { inherit me; };
+            home-manager.users.${username} = import ./home/darwin.nix;
+          }
+          ./configurations/darwin/darwin.nix
         ];
       };
 
