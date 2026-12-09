@@ -1,8 +1,9 @@
-# Coding CLIs.
+# Coding CLIs and desktop agents.
 { pkgs, ... }:
 {
-  home.packages = with pkgs; [
-    cursor-cli
-    codex
+  home.packages = [
+    pkgs.cursor-cli
+    pkgs.codex
+    pkgs.grok-bot
   ];
 }

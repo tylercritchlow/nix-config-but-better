@@ -13,6 +13,9 @@
     home-manager.url = "github:nix-community/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
+    grok-bot.url = "github:jordangarrison/grok-bot-flake";
+    grok-bot.inputs.nixpkgs.follows = "nixpkgs";
+
     plasma-manager.url = "github:nix-community/plasma-manager";
     plasma-manager.inputs.nixpkgs.follows = "nixpkgs";
     plasma-manager.inputs.home-manager.follows = "home-manager";
@@ -29,6 +32,9 @@
     let
       me = (import ./config.nix).me;
       username = me.username;
+      grokBotModule = {
+        nixpkgs.overlays = [ inputs.grok-bot.overlays.default ];
+      };
     in
     {
       nixosConfigurations.desktop = inputs.nixpkgs.lib.nixosSystem {
@@ -36,6 +42,7 @@
           inherit inputs me username;
         };
         modules = [
+          grokBotModule
           inputs.home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
@@ -54,6 +61,7 @@
           inherit username;
         };
         modules = [
+          grokBotModule
           inputs.home-manager.darwinModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
